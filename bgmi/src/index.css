@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "slick-carousel/slick/slick.css";
+@import "slick-carousel/slick/slick-theme.css";
+
+@theme {
+  --color-neon-blue: #00f2ff;
+  --color-neon-purple: #bc13fe;
+  --color-cyber-bg: #050505;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-cyber-bg text-white font-sans selection:bg-neon-blue/30;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-glass backdrop-blur-xl border border-glass-border;
+  }
+  
+  .neon-border {
+    @apply border border-neon-blue/30 shadow-[0_0_15px_rgba(0,242,255,0.2)];
+  }
+
+  .neon-text-blue {
+    @apply text-neon-blue drop-shadow-[0_0_8px_rgba(0,242,255,0.5)];
+  }
+
+  .neon-text-purple {
+    @apply text-neon-purple drop-shadow-[0_0_8px_rgba(188,19,254,0.5)];
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-neon-blue text-black font-bold rounded-lg transition-all hover:scale-105 hover:shadow-[0_0_20px_rgba(0,242,255,0.6)] active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 border border-neon-purple text-neon-purple font-bold rounded-lg transition-all hover:bg-neon-purple/10 hover:shadow-[0_0_20px_rgba(188,19,254,0.4)] active:scale-95;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-cyber-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-neon-blue/20 rounded-full hover:bg-neon-blue/40 transition-colors;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
